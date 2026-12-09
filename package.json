@@ -1,0 +1,18 @@
+{
+  "name": "interview-room-tazhibaev890",
+  "version": "1.0.0",
+  "description": "Interview Room — WebRTC desktop app by tazhibaev890-max",
+  "author": "tazhibaev890-max <tazhibaev890@gmail.com>",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win nsis" },
+  "devDependencies": { "electron": "^39.2.7", "electron-builder": "^26.0.12" },
+  "build": {
+    "appId": "com.tazhibaev890.interviewroom",
+    "productName": "Interview Room by tazhibaev890",
+    "directories": { "output": "dist" },
+    "files": ["index.html", "app.js", "styles.css", "electron/**/*"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Interview Room by tazhibaev890" }
+  }
+}

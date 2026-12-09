@@ -220,8 +220,10 @@
   $('cameraButton').addEventListener('click', () => toggleTrack('video'));
   $('screenButton').addEventListener('click', shareScreen);
   $('copyLink').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(location.href); toast('Ссылка на комнату скопирована.'); }
-    catch (_) { toast(location.href); }
+    const roomUrl = new URL('https://tazhibaev890-max.github.io/web-RTC/');
+    roomUrl.searchParams.set('room', roomId);
+    try { await navigator.clipboard.writeText(roomUrl.href); toast('Ссылка на комнату скопирована.'); }
+    catch (_) { toast(roomUrl.href); }
   });
   $('helpButton').addEventListener('click', () => $('infoModal').hidden = false);
   $('closeModal').addEventListener('click', () => $('infoModal').hidden = true);
