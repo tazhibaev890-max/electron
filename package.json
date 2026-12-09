@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "Interview Room — WebRTC desktop app by tazhibaev890-max",
   "author": "tazhibaev890-max <tazhibaev890@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tazhibaev890-max/electron.git"
+  },
   "license": "MIT",
   "main": "electron/main.js",
   "scripts": { "start": "electron .", "dist": "electron-builder --win nsis" },
@@ -13,6 +17,7 @@
     "directories": { "output": "dist" },
     "files": ["index.html", "app.js", "styles.css", "electron/**/*"],
     "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Interview Room by tazhibaev890" }
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Interview Room by tazhibaev890" },
+    "publish": [{ "provider": "github", "owner": "tazhibaev890-max", "repo": "electron", "releaseType": "release" }]
   }
 }
